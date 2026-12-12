@@ -264,4 +264,20 @@
                 }
             } finally {
                 codeBtn.disabled = false;
-                codeBtn.textContent
+                codeBtn.textContent = "Validar código";
+            }
+        }
+
+        codeBtn.addEventListener("click", validarYQuemarCodigo);
+        codeInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") validarYQuemarCodigo();
+        });
+
+        if (localStorage.getItem(STORAGE_KEY) === "ok") {
+            habilitarBotonJugar();
+        } else {
+            accessBox.style.display = "block";
+        }
+    </script>
+</body>
+</html>
